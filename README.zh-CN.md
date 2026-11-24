@@ -186,21 +186,7 @@ Bucket 布局：`nodes`、`edges`、`adj_out`、`adj_in`、`labels`、`reltypes`
 KV 操作，边批次最多 3,000 条）。`compact` 会把在线数据复制到新文件，
 校验节点/边计数后原子替换旧文件。
 
-## 项目结构
 
-```
-cmd/walk/        CLI 入口
-executor/        存储引擎、索引、算子、解流、聚合
-parser/          Cypher 词法/AST/递归下降解析器、错误诊断
-internal/httpapi/ 可选 HTTP 适配器（query/update/stats/backup、CORS）
-walk.go          DB 生命周期、事务、备份、compact
-load.go          JSONL/CSV 导入器
-stats.go         统计
-engine.go        AST -> 算子链计划器
-eval.go          表达式求值器
-query.go         Query/Exec/Result API
-docs/            语言、算子、计划器、偏差、测试文档
-```
 
 ## 开发与测试
 

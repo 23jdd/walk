@@ -163,21 +163,6 @@ Writes are atomic per bbolt transaction. Bulk import commits in batches
 `COMPACT` copies live data to a new file, verifies node/edge counts, then
 atomically replaces the old file.
 
-## Project layout
-
-```
-cmd/walk/        CLI entry point
-executor/        storage engine, indices, operators, streams, aggregation
-parser/          Cypher lexer, AST, recursive-descent parser, diagnostics
-internal/httpapi/ optional HTTP adapter (query/update/stats/backup, CORS)
-walk.go          DB lifecycle, transactions, backup, compact
-load.go          JSONL/CSV importers
-stats.go         statistics
-engine.go        AST -> operator chain planner
-eval.go          expression evaluator
-query.go         Query/Exec/Result API
-docs/            language, operator, planner and deviation docs
-```
 
 ## Development
 
