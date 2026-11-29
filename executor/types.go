@@ -50,8 +50,6 @@ func (d DataType) String() string {
 	}
 }
 
-// Value is a tagged scalar. It marshals to a plain JSON scalar, matching the
-// on-disk representation required by F-01.
 type Value struct {
 	kind DataType
 	i    int64
@@ -300,9 +298,6 @@ func canonicalKey(v Value) []byte {
 	return b.Bytes()
 }
 
-// encodeIndexValue returns an order-preserving encoding for the property
-// index (F-25). Int64 uses sign-bit flipping; float64 uses the IEEE total
-// order mapping; strings are raw UTF-8.
 func encodeIndexValue(v Value) ([]byte, error) {
 	switch v.kind {
 	case IntType:

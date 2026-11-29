@@ -4,7 +4,6 @@ import (
 	"encoding/binary"
 )
 
-// Bucket names. The layout follows F-01/F-02/F-03/F-25.
 const (
 	BucketNodes       = "nodes"
 	BucketEdges       = "edges"
@@ -73,7 +72,6 @@ func propIndexPrefix(labelID uint64, prop string) []byte {
 	return out
 }
 
-// propIndexKey returns the full F-25 index key.
 func propIndexKey(labelID uint64, prop string, value Value, nodeID uint64) ([]byte, error) {
 	enc, err := encodeIndexValue(value)
 	if err != nil {

@@ -21,7 +21,6 @@ import (
 var ErrFileExt = errors.New("file ext error")
 var ErrDuplicateNodeID = errors.New("duplicate node id")
 
-// LoadOptions configures bulk import (F-06).
 type LoadOptions struct {
 	Format    string // auto | jsonl | csv
 	BatchSize int
@@ -38,8 +37,6 @@ type LoadSummary struct {
 	Batches  int           `json:"batches"`
 }
 
-// Load imports a node file followed by an edge file. Nodes must exist before
-// edges (F-06 constraint 1).
 func (db *DB) Load(nodesPath, edgesPath string, opt LoadOptions) (*LoadSummary, error) {
 	start := time.Now()
 	summary := &LoadSummary{}
@@ -211,10 +208,6 @@ func resolveFormat(path, format string) (string, error) {
 	return "", fmt.Errorf("unsupported format %q", format)
 }
 
-// ---------------------------------------------------------------------------
-// JSONL
-// ---------------------------------------------------------------------------
-
 func parseUintRaw(raw json.RawMessage) (uint64, bool, error) {
 	if len(raw) == 0 || string(raw) == "null" {
 		return 0, false, nil
@@ -367,10 +360,6 @@ func scanJSONL(path string, fn func(line []byte, lineNo int) error) error {
 	return sc.Err()
 }
 
-// ---------------------------------------------------------------------------
-// CSV
-// ---------------------------------------------------------------------------
-
 func readCSVNodes(path string) ([]*executor.Node, []uint64, error) {
 	rows, err := readCSV(path)
 	if err != nil {
@@ -518,7 +507,6 @@ func splitLabels(s string) []string {
 	return out
 }
 
-// inferValue implements the documented CSV type inference (F-06).
 func inferValue(s string) executor.Value {
 	t := strings.TrimSpace(s)
 	if i, err := strconv.ParseInt(t, 10, 64); err == nil {

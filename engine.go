@@ -584,10 +584,6 @@ func (g *engine) resolveTypes(types []string) ([]uint64, bool) {
 	return out, true
 }
 
-// ---------------------------------------------------------------------------
-// CREATE
-// ---------------------------------------------------------------------------
-
 func (g *engine) compileCreate(in executor.Stream) (executor.Stream, error) {
 	for _, pat := range g.q.Create {
 		if pat.Shortest {
@@ -689,10 +685,6 @@ func (g *engine) constPropsMap(props []*parser.Prop) (map[string]executor.Value,
 	}
 	return out, nil
 }
-
-// ---------------------------------------------------------------------------
-// RETURN / GIVE
-// ---------------------------------------------------------------------------
 
 func (g *engine) project(in executor.Stream) (executor.RowStream, []string, error) {
 	items := g.q.Return.Items
@@ -902,10 +894,6 @@ func (g *engine) constInt(ex parser.Expr) (int, error) {
 func emptyRows() executor.RowStream {
 	return func(yield func(executor.Row) bool) {}
 }
-
-// ---------------------------------------------------------------------------
-// EXPLAIN
-// ---------------------------------------------------------------------------
 
 func (g *engine) addPlan(op, detail, bucket, prefix string, est int) {
 	g.plan = append(g.plan, planStep{Op: op, Detail: detail, Bucket: bucket, Prefix: prefix, Est: est})

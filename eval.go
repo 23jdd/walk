@@ -337,7 +337,7 @@ func valuesEqual(a, b executor.Value) bool {
 
 func compareOp(op string, a, b executor.Value) (executor.Value, error) {
 	if a.IsNull() || b.IsNull() {
-		return executor.BoolValue(false), nil // F-12 deviation: null comparisons are false
+		return executor.BoolValue(false), nil
 	}
 	switch op {
 	case "=":

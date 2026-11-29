@@ -37,7 +37,6 @@ type OrderKey struct {
 	Desc  bool
 }
 
-// GiveOptions carries the post-projection modifiers (F-12).
 type GiveOptions struct {
 	Distinct bool
 	OrderBy  []OrderKey
@@ -365,10 +364,6 @@ func rowKey(row Row) string {
 	}
 	return b.String()
 }
-
-// ---------------------------------------------------------------------------
-// Aggregation (operator spec §5.2)
-// ---------------------------------------------------------------------------
 
 type aggState struct {
 	count  int64

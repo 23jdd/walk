@@ -27,7 +27,6 @@ func (s Span) Merge(o Span) Span {
 	return s
 }
 
-// ParseError carries a precise source position (F-08 error diagnostics).
 type ParseError struct {
 	Span   Span
 	Msg    string

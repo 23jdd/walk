@@ -6,7 +6,6 @@ import (
 	"strings"
 )
 
-// Tokenizer is the hand-written Cypher lexer (F-08).
 type Tokenizer struct {
 	source []rune
 	pos    int

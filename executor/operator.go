@@ -15,8 +15,6 @@ type PropPred struct {
 	Value Value
 }
 
-// Find anchors a pattern on nodes satisfying all labels and inline props.
-// F-09: never full-scans when a label or property index is available.
 func (e *Exec) Find(labels []string, props []PropPred, as string) Stream {
 	return func(yield func(Solution) bool) {
 		if err := e.Check(); err != nil {
@@ -125,9 +123,6 @@ func (e *Exec) NodeByID(id uint64, as string) Stream {
 	}
 }
 
-// Hop expands one adjacency step from a bound node (F-09).
-// A solution with no matching neighbour dies; a bare Hop is therefore an
-// existence filter (operator spec §3.2).
 func (e *Exec) Hop(in Stream, src string, dir Dir, typeIDs []uint64, via, as string) Stream {
 	return func(yield func(Solution) bool) {
 		for sol := range in {
@@ -254,8 +249,6 @@ func CrossJoin(left, right Stream) Stream {
 	}
 }
 
-// VarLen enumerates simple-edge paths of length lo..hi (F-10). Relationship
-// uniqueness is enforced per path; nodes may repeat.
 func (e *Exec) VarLen(in Stream, src string, dir Dir, typeIDs []uint64, lo, hi int, as string) Stream {
 	return e.VarLenWithPath(in, src, dir, typeIDs, lo, hi, as, "")
 }
@@ -334,9 +327,6 @@ func (e *Exec) VarLenWithPath(in Stream, src string, dir Dir, typeIDs []uint64, 
 	}
 }
 
-// Shortest returns, per input solution, the first BFS path from src to dst
-// using the requested direction and types (F-13). Unreachable pairs are
-// silently dropped.
 func (e *Exec) Shortest(in Stream, src, dst string, dir Dir, typeIDs []uint64, maxDepth int, as, pathAs string) Stream {
 	if maxDepth <= 0 || maxDepth > e.cfg.MaxDepth {
 		maxDepth = e.cfg.MaxDepth

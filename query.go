@@ -12,7 +12,6 @@ import (
 	"go.etcd.io/bbolt"
 )
 
-// QueryOptions overrides per-query limits and timeout (F-17/F-24).
 type QueryOptions struct {
 	Explain      bool
 	Timeout      time.Duration

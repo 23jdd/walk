@@ -8,8 +8,6 @@ import (
 	"github.com/23jdd/walk/executor"
 )
 
-// TestPropertyInvariantsRandomOps is the F-22 property-style test: a fixed-seed
-// random CRUD sequence, checking all storage invariants after every operation.
 func TestPropertyInvariantsRandomOps(t *testing.T) {
 	db := newTestDB(t)
 	rng := rand.New(rand.NewSource(42))

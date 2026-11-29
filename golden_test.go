@@ -10,9 +10,6 @@ import (
 	"testing"
 )
 
-// TestGoldenFiles is the F-22 differential/golden harness: each
-// testdata/golden/*.cypher has an optional *.setup.cypher and an expected
-// *.tsv. Rows are sorted before comparison so scan order does not matter.
 func TestGoldenFiles(t *testing.T) {
 	dir := filepath.Join("testdata", "golden")
 	cases, err := filepath.Glob(filepath.Join(dir, "*.cypher"))

@@ -16,7 +16,6 @@ import (
 
 var ErrClosed = errors.New("database is closed")
 
-// Config holds process-wide defaults (F-24).
 type Config struct {
 	Timeout      time.Duration
 	MaxSolutions int
@@ -116,8 +115,6 @@ func (db *DB) Close() error {
 	return err
 }
 
-// View runs a read-only transaction. The context aborts long scans through
-// executor.Check; bbolt itself is never force-killed (F-04).
 func (db *DB) View(ctx context.Context, fn func(*executor.Exec) error) error {
 	db.mu.RLock()
 	defer db.mu.RUnlock()
@@ -137,8 +134,6 @@ func (db *DB) View(ctx context.Context, fn func(*executor.Exec) error) error {
 	})
 }
 
-// Update runs an atomic read-write transaction. Any returned error rolls the
-// transaction back, giving write queries all-query atomicity (F-04/F-14).
 func (db *DB) Update(ctx context.Context, fn func(*executor.Exec) error) error {
 	db.mu.RLock()
 	defer db.mu.RUnlock()
@@ -157,8 +152,6 @@ func (db *DB) Update(ctx context.Context, fn func(*executor.Exec) error) error {
 	})
 }
 
-// BackupTo streams a consistent snapshot using a read-only transaction
-// (F-19).
 func (db *DB) BackupTo(w io.Writer) error {
 	db.mu.RLock()
 	defer db.mu.RUnlock()
@@ -187,8 +180,6 @@ func (db *DB) BackupFile(path string) error {
 	return f.Close()
 }
 
-// Compact copies live data into a fresh file, verifies it, then atomically
-// replaces the database (F-20).
 func (db *DB) Compact() (before, after int64, err error) {
 	db.mu.Lock()
 	defer db.mu.Unlock()

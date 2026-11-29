@@ -13,7 +13,6 @@ import (
 	"go.etcd.io/bbolt"
 )
 
-// BucketStat reports physical bucket usage (F-21).
 type BucketStat struct {
 	Name        string `json:"name"`
 	Keys        int    `json:"keys"`
@@ -34,7 +33,6 @@ type BoltStats struct {
 	TxStats       bbolt.TxStats `json:"tx_stats"`
 }
 
-// GraphStats is the shared CLI/HTTP statistics structure (F-07/F-21).
 type GraphStats struct {
 	Path     string                `json:"path"`
 	FileSize int64                 `json:"file_size"`

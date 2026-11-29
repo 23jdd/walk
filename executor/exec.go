@@ -24,7 +24,6 @@ var (
 	ErrContextCanceled         = errors.New("query canceled")
 )
 
-// Config holds execution limits (F-04/F-09/F-10/F-15).
 type Config struct {
 	MaxSolutions int
 	MaxDepth     int
@@ -168,10 +167,6 @@ func (e *Exec) bucket(name string) *bbolt.Bucket {
 // Legacy helper name.
 func (e *Exec) mustBucket(name string) *bbolt.Bucket { return e.bucket(name) }
 
-// ---------------------------------------------------------------------------
-// Node storage (F-01/F-05/F-14)
-// ---------------------------------------------------------------------------
-
 func (e *Exec) NodeCount() int { return e.bucket(BucketNodes).Stats().KeyN }
 
 func (e *Exec) AllNodeIDs() iter.Seq[uint64] {
@@ -227,8 +222,6 @@ func (e *Exec) CreateNode(labels []string, props map[string]Value) (*Node, error
 	return n, nil
 }
 
-// PutNode inserts a node. A zero ID triggers sequence allocation; a non-zero
-// ID is treated as an explicit import and must not collide (F-05).
 func (e *Exec) PutNode(n *Node) error { return e.putNode(n, n != nil && n.ID != 0) }
 
 // PutNodeExplicit inserts a node with an exact id, including id 0. Used by the
@@ -397,7 +390,6 @@ func (e *Exec) EdgeIDsOfNode(id uint64) ([]uint64, error) {
 	return out, nil
 }
 
-// DeleteNode implements DELETE / DETACH DELETE semantics (F-15).
 func (e *Exec) DeleteNode(id uint64, detach bool) error {
 	if err := e.Check(); err != nil {
 		return err

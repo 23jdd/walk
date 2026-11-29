@@ -7,7 +7,6 @@ import (
 	"sort"
 )
 
-
 func (e *Exec) GetOrCreateLabel(label string) (uint64, error) {
 	if err := verifyName("label", label); err != nil {
 		return 0, err
@@ -127,10 +126,6 @@ func (e *Exec) Labels() map[string]uint64 {
 	return out
 }
 
-// ---------------------------------------------------------------------------
-// Relationship-type registry (bidirectional, F-03 / operator spec §1.1)
-// ---------------------------------------------------------------------------
-
 func (e *Exec) GetOrCreateType(typ string) (uint64, error) {
 	if err := verifyName("relationship type", typ); err != nil {
 		return 0, err
@@ -219,10 +214,6 @@ func (e *Exec) CountLabelsNode(label string) int {
 	}
 	return e.countLabelsNode(id)
 }
-
-// ---------------------------------------------------------------------------
-// Property secondary index (F-25)
-// ---------------------------------------------------------------------------
 
 func (e *Exec) HasIndex(label, prop string) bool {
 	return e.bucket(BucketMeta).Get(indexDefKey(label, prop)) != nil

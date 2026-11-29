@@ -9,7 +9,6 @@ import (
 	"github.com/23jdd/walk/executor"
 )
 
-// Parser is a recursive-descent parser for the supported Cypher subset (F-08).
 type Parser struct {
 	tk     *Tokenizer
 	cur    Token
@@ -420,10 +419,6 @@ func (p *Parser) sourceBetween(start, end Position) string {
 	return strings.TrimSpace(string(runes[start.Offset:end.Offset]))
 }
 
-// ---------------------------------------------------------------------------
-// Patterns
-// ---------------------------------------------------------------------------
-
 func (p *Parser) parsePatternList() []*Pattern {
 	var out []*Pattern
 	for p.err == nil {
@@ -637,10 +632,6 @@ func (p *Parser) parseProps() []*Prop {
 	}
 	return props
 }
-
-// ---------------------------------------------------------------------------
-// Expressions
-// ---------------------------------------------------------------------------
 
 func (p *Parser) parseExpr() Expr {
 	return p.parseOr()

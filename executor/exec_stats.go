@@ -2,7 +2,6 @@ package executor
 
 import "fmt"
 
-// BucketUsage is the physical usage summary of one bucket (F-21).
 type BucketUsage struct {
 	Name        string
 	Keys        int
@@ -38,7 +37,6 @@ func (e *Exec) BucketStats(name string) BucketUsage {
 func (e *Exec) NodeSequence() uint64 { return e.bucket(BucketNodes).Sequence() }
 func (e *Exec) EdgeSequence() uint64 { return e.bucket(BucketEdges).Sequence() }
 
-// CheckInvariants performs the F-21 cross-checks and returns warnings.
 func (e *Exec) CheckInvariants() []string {
 	var warnings []string
 	expectedPostings := 0

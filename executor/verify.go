@@ -5,7 +5,6 @@ import (
 	"strings"
 )
 
-// Size limits from F-01. Violations are reported explicitly, never truncated.
 const (
 	MaxPropsPerObject  = 128
 	MaxPropNameBytes   = 256
@@ -97,7 +96,6 @@ func verifyEdge(e *Edge) error {
 	return nil
 }
 
-// cleanNullProps removes null-valued properties (F-14: null is not written).
 func cleanNullProps(props map[string]Value) map[string]Value {
 	if len(props) == 0 {
 		return props
