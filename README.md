@@ -40,6 +40,25 @@ go build -o walk ./cmd/walk
 On Windows the binary is `walk.exe`. The default database is `./graph.db`;
 override it with `--db` or the `WALK_DB` environment variable.
 
+## Scan query results into structs
+
+`QueryFrom` scans a query result into `&[]T` by struct tags (`wk`, then `db`,
+then `json`, then the field name). It appends one element per row; a NULL result
+becomes the zero value for a scalar field and `nil` for a pointer field.
+
+```go
+type Person struct {
+    Name string  `wk:"name"`
+    Age  *int64  `wk:"age"`
+    Bio  *string `wk:"bio"`
+}
+
+var people []Person
+err := db.QueryFrom(&people, ctx,
+    `MATCH (n:Person) RETURN n.name AS name, n.age AS age, n.bio AS bio`,
+    walk.QueryOptions{})
+```
+
 Prefer a visual tour? See the [historical figures demo](demo.html).
 
 ## Historical figures demo

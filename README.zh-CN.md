@@ -38,6 +38,25 @@ go build -o walk ./cmd/walk
 Windows 下二进制为 `walk.exe`。默认数据库是 `./graph.db`，可用 `--db`
 参数或环境变量 `WALK_DB` 指定。
 
+## 查询结果扫描到 struct
+
+`QueryFrom` 把查询结果扫描到 `&[]T`，按 struct tag 匹配列名（依次尝试
+`wk`、`db`、`json`，最后使用字段名）。每行追加一个元素；NULL 对普通字段
+写入零值，对指针字段写入 `nil`。
+
+```go
+type Person struct {
+    Name string  `wk:"name"`
+    Age  *int64  `wk:"age"`
+    Bio  *string `wk:"bio"`
+}
+
+var people []Person
+err := db.QueryFrom(&people, ctx,
+    `MATCH (n:Person) RETURN n.name AS name, n.age AS age, n.bio AS bio`,
+    walk.QueryOptions{})
+```
+
 想先看效果？直接打开 [历史人物关系 App](demo.html)。
 
 ## 历史人物关系 App
