@@ -68,7 +68,7 @@ type Row []any
 // RowStream is a pull-based sequence of rows.
 type RowStream = iter.Seq[Row]
 
-// Clone returns a shallow copy suitable for binding new variables on a
+// CloneSolution Clone returns a shallow copy suitable for binding new variables on a
 // branching operator (mandatory pre-branch clone discipline).
 func CloneSolution(s Solution) Solution {
 	out := make(Solution, len(s)+1)

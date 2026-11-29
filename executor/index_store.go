@@ -7,9 +7,6 @@ import (
 	"sort"
 )
 
-// ---------------------------------------------------------------------------
-// Label dictionary and node_label inverted index (F-03)
-// ---------------------------------------------------------------------------
 
 func (e *Exec) GetOrCreateLabel(label string) (uint64, error) {
 	if err := verifyName("label", label); err != nil {
